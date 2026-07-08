@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moda va uslub</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google fonts: Playfair Display (serif) + Montserrat (sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #e8e0d8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.02) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(212, 175, 55, 0.02) 0%, transparent 50%);
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 2px; }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+            padding: 8px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #e8e0d8;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i {
+            color: #c9a84c;
+            font-size: 22px;
+        }
+        .logo span {
+            color: #c9a84c;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            list-style: none;
+        }
+        .nav-links li a {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 2px;
+            font-weight: 400;
+            font-size: 11px;
+            color: #8a827a;
+            text-decoration: none;
+            transition: 0.3s ease;
+            border: 1px solid transparent;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .nav-links li a:hover {
+            color: #e8e0d8;
+            background: rgba(201, 168, 76, 0.04);
+            border-color: rgba(201, 168, 76, 0.06);
+        }
+        .nav-links li a.active {
+            color: #0a0a0a;
+            background: #c9a84c;
+            border-color: #c9a84c;
+            box-shadow: 0 0 40px rgba(201, 168, 76, 0.04);
+        }
+
+        /* ===== PAGE CONTAINER ===== */
+        .page-container {
+            margin-top: 68px;
+            padding: 16px 24px 50px;
+            max-width: 1340px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            animation: fadeFashion 0.8s ease forwards;
+        }
+        .page.active { display: block; }
+
+        @keyframes fadeFashion {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            margin-bottom: 32px;
+            position: relative;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.06);
+        }
+        .page-header .tag {
+            display: inline-block;
+            color: #c9a84c;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #e8e0d8;
+            letter-spacing: -0.5px;
+        }
+        .page-header h1 .highlight {
+            color: #c9a84c;
+            font-style: italic;
+        }
+        .page-header p {
+            font-size: 15px;
+            color: #7a726a;
+            max-width: 580px;
+            margin-top: 6px;
+            line-height: 1.7;
+            font-weight: 300;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ===== CARDS GRID ===== */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 18px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 18px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; margin-top: 18px; }
+
+        /* ===== CARD ===== */
+        .card {
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 2px;
+            padding: 16px 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: 0.4s ease;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.08), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .card:hover::after { opacity: 1; }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 168, 76, 0.04);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+        .card .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0;
+            margin-bottom: 10px;
+            background: #141414;
+            transition: 0.5s;
+            filter: grayscale(0.6) contrast(1.1);
+        }
+        .card:hover .card-img {
+            filter: grayscale(0.2) contrast(1.2);
+        }
+        .card .icon {
+            font-size: 30px;
+            color: #c9a84c;
+            margin-bottom: 4px;
+        }
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #e8e0d8;
+            letter-spacing: 0.3px;
+        }
+        .card p {
+            color: #7a726a;
+            line-height: 1.6;
+            font-size: 13px;
+            flex: 1;
+            font-weight: 300;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .card .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 2px 12px;
+            background: rgba(201, 168, 76, 0.04);
+            border-radius: 0;
+            font-size: 9px;
+            font-weight: 500;
+            color: #c9a84c;
+            border: 1px solid rgba(201, 168, 76, 0.04);
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 24px 0 8px;
+            background: rgba(20, 20, 20, 0.3);
+            border-radius: 0;
+            padding: 20px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .stat-item {
+            flex: 1 1 120px;
+            text-align: center;
+        }
+        .stat-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: #c9a84c;
+            letter-spacing: 1px;
+        }
+        .stat-item .label {
+            font-size: 10px;
+            color: #6a625a;
+            margin-top: 2px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ===== FEATURE LIST ===== */
+        .feature-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #7a726a;
+            font-size: 13px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+        .feature-list li i {
+            color: #c9a84c;
+            width: 20px;
+            font-size: 14px;
+        }
+        .feature-list li:last-child { border-bottom: none; }
+
+        /* ===== CONTACT ===== */
+        .contact-form {
+            max-width: 560px;
+            margin-top: 16px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 18px;
+            margin-bottom: 14px;
+            background: rgba(20, 20, 20, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 0;
+            color: #e8e0d8;
+            font-size: 13px;
+            transition: 0.25s;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: rgba(201, 168, 76, 0.08);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.01);
+        }
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .btn {
+            display: inline-block;
+            background: #c9a84c;
+            border: none;
+            padding: 12px 36px;
+            border-radius: 0;
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a0a0a;
+            cursor: pointer;
+            transition: 0.25s;
+            border: 1px solid transparent;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .btn:hover {
+            background: #b8973e;
+            transform: scale(1.02);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(201, 168, 76, 0.06);
+            color: #c9a84c;
+        }
+        .btn-outline:hover {
+            background: rgba(201, 168, 76, 0.02);
+            border-color: rgba(201, 168, 76, 0.08);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 50px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            text-align: center;
+            color: #5a524a;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .footer i {
+            color: #c9a84c;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 820px) {
+            .navbar {
+                padding: 8px 14px;
+                flex-direction: column;
+                gap: 8px;
+                align-items: stretch;
+            }
+            .logo {
+                justify-content: center;
+                font-size: 20px;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 2px;
+            }
+            .nav-links li a {
+                font-size: 9px;
+                padding: 4px 8px;
+                letter-spacing: 1px;
+            }
+            .page-container {
+                padding: 8px 12px 30px;
+                margin-top: 120px;
+            }
+            .page-header h1 {
+                font-size: 30px;
+            }
+            .stats-row {
+                padding: 16px 14px;
+                gap: 12px;
+            }
+            .stat-item .num {
+                font-size: 26px;
+            }
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .card .card-img {
+                height: 160px;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-links li a {
+                font-size: 8px;
+                padding: 3px 6px;
+            }
+            .page-header h1 {
+                font-size: 24px;
+            }
+            .card {
+                padding: 12px;
+            }
+        }
+
+        /* ===== GOLD LINE ===== */
+        .gold-line {
+            height: 2px;
+            width: 60px;
+            background: linear-gradient(90deg, #c9a84c, transparent);
+            margin: 2px 0 12px;
+        }
+
+        /* ===== Unique page styles ===== */
+        #page2 .card { background: rgba(20, 20, 20, 0.7); }
+        #page3 .card { border-left: 2px solid rgba(201, 168, 76, 0.06); }
+        #page4 .card .icon { color: #e8e0d8; }
+        #page5 .card .icon { color: #c9a84c; }
+        #page6 .card { background: rgba(10, 10, 10, 0.6); }
+        #page7 .card { border: 1px solid rgba(201, 168, 76, 0.02); }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-crown"></i> VOGUE<span style="font-weight:300; color:#7a726a;">·UZ</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-page="page1" class="active"><i class="fas fa-home"></i> Bosh</a></li>
+            <li><a href="#" data-page="page2"><i class="fas fa-layer-group"></i> Kolleksiya</a></li>
+            <li><a href="#" data-page="page3"><i class="fas fa-user-tie"></i> Dizaynerlar</a></li>
+            <li><a href="#" data-page="page4"><i class="fas fa-chart-line"></i> Trendlar</a></li>
+            <li><a href="#" data-page="page5"><i class="fas fa-walking"></i> Ko‘rgazmalar</a></li>
+            <li><a href="#" data-page="page6"><i class="fas fa-shopping-bag"></i> Do‘kon</a></li>
+            <li><a href="#" data-page="page7"><i class="fas fa-envelope"></i> Aloqa</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================== PAGE CONTAINER ==================== -->
+    <div class="page-container">
+
+        <!-- ===== PAGE 1: BOSH ===== -->
+        <div id="page1" class="page active">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-star"></i> 2026 · Yilning eng yaxshisi</span>
+                <h1>Moda <span class="highlight">&</span> uslub</h1>
+                <p>Eng so‘nggi kolleksiyalar, mashhur dizaynerlar, moda trendlari va eksklyuziv ko‘rgazmalar.</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-item"><div class="num">150+</div><div class="label">Kolleksiyalar</div></div>
+                <div class="stat-item"><div class="num">80+</div><div class="label">Dizaynerlar</div></div>
+                <div class="stat-item"><div class="num">200+</div><div class="label">Ko‘rgazmalar</div></div>
+                <div class="stat-item"><div class="num">4.8⭐</div><div class="label">O‘rtacha baho</div></div>
+            </div>
+
+            <div class="grid-2" style="margin-top:24px;">
+                <div class="card">
+                    <img class="card-img" src="https://loremflickr.com/400/240/fashion" alt="Moda" loading="lazy" />
+                    <h3>Yangi kolleksiya</h3>
+                    <p>2026 yil bahor-yoz kolleksiyasi — yangi uslublar va ranglar.</p>
+                    <span class="badge">Eksklyuziv</span>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="https://loremflickr.com/400/240/model" alt="Model" loading="lazy" />
+                    <h3>Top modellar</h3>
+                    <p>Dunyoga mashhur modellar va ularning eng yaxshi chiqishlari.</p>
+                    <span class="badge">Trend</span>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="https://loremflickr.com/400/240/designer" alt="Dizayner" loading="lazy" />
+                    <h3>Dizaynerlar</h3>
+                    <p>O‘ziga xos uslub va innovatsion yondashuvlar.</p>
+                    <span class="badge">Yulduzlar</span>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="https://loremflickr.com/400/240/runway" alt="Podium" loading="lazy" />
+                    <h3>Podium</h3>
+                    <p>Eng yirik moda ko‘rgazmalari va tadbirlar.</p>
+                    <span class="badge">Shou</span>
+                </div>
+            </div>
+            <div class="footer">
+                <i class="fas fa-crown"></i> Uslub — bu o‘zingni ifoda etish sanʼati.
+            </div>
+        </div>
+
+        <!-- ===== PAGE 2: KOLLEKSIYALAR ===== -->
+        <div id="page2" class="page">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-layer-group"></i> Kolleksiyalar</span>
+                <h1>Eng so‘nggi <span class="highlight">kolleksiyalar</span></h1>
+                <p>Mavsumning eng yaxshi va eng zamonaviy kolleksiyalari.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card"><div class="icon"><i class="fas fa-tshirt"></i></div><h3>Bahor-yoz 2026</h3><p>Yengil matolar, pastel ranglar va minimalistik uslub.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-hat-wizard"></i></div><h3>Kuz-qish 2026</h3><p>Qalin trikotaj, qora va bordo ranglar, klassik.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-crown"></i></div><h3>Premium to‘plam</h3><p>Eksklyuziv materiallar va qo‘l ishi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-shoe-prints"></i></div><h3>Poyabzallar</h3><p>Eng zamonaviy poyabzal modellari.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-gem"></i></div><h3>Aksessuarlar</h3><p>Sumkalar, zargarlik va boshqa aksessuarlar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-child"></i></div><h3>Bolalar modasi</h3><p>Kichkintoylar uchun zamonaviy va qulay kiyimlar.</p></div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 3: DIZAYNERLAR ===== -->
+        <div id="page3" class="page">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-user-tie"></i> Dizaynerlar</span>
+                <h1>Mashhur <span class="highlight">dizaynerlar</span></h1>
+                <p>Dunyo moda sanoatining eng nufuzli ismlari.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card"><div class="icon"><i class="fas fa-user-tie"></i></div><h3>Karl Lagerfeld</h3><p>Chanel va Fendi bosh dizayneri.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-user-tie"></i></div><h3>Giorgio Armani</h3><p>Armani brendining asoschisi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-user-tie"></i></div><h3>Coco Chanel</h3><p>Zamonaviy ayollar modasining asoschisi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-user-tie"></i></div><h3>Alexander McQueen</h3><p>Avangard va dramatik uslub.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-user-tie"></i></div><h3>Virgil Abloh</h3><p>Off-White va Louis Vuitton.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-user-tie"></i></div><h3>Donatella Versace</h3><p>Versace brendining rahbari.</p></div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 4: TRENDLAR ===== -->
+        <div id="page4" class="page">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-chart-line"></i> Trendlar</span>
+                <h1>2026 <span class="highlight">moda trendlari</span></h1>
+                <p>Eng zamonaviy va eng istiqbolli moda yo‘nalishlari.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card"><div class="icon"><i class="fas fa-palette"></i></div><h3>Pastel ranglar</h3><p>Yumshoq lavanta, och sariq, pushti.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-tshirt"></i></div><h3>Oversize uslub</h3><p>Keng va qulay siluetlar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-recycle"></i></div><h3>Eko-moda</h3><p>Tabiiy matolar va qayta ishlangan materiallar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-crown"></i></div><h3>Vintage uslub</h3><p>90-yillar modasi qaytishda.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-gem"></i></div><h3>Metallik aksanlar</h3><p>Kumush va oltin rangli detallar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-shoe-prints"></i></div><h3>Platforma poyabzallar</h3><p>Qalin taglikli va zamonaviy modellar.</p></div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 5: KO‘RGAZMALAR ===== -->
+        <div id="page5" class="page">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-walking"></i> Ko‘rgazmalar</span>
+                <h1>Moda <span class="highlight">shoulari</span></h1>
+                <p>Dunyoning eng yirik moda ko‘rgazmalari va tadbirlari.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card"><div class="icon"><i class="fas fa-walking"></i></div><h3>Paris Fashion Week</h3><p>Dunyodagi eng nufuzli moda haftaligi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-walking"></i></div><h3>Milan Fashion Week</h3><p>Italiya modasining yuragi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-walking"></i></div><h3>New York Fashion Week</h3><p>Amerika modasining eng yirik tadbiri.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-walking"></i></div><h3>London Fashion Week</h3><p>Britaniya modasining avangard ruhi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-walking"></i></div><h3>Toshkent Fashion Week</h3><p>O‘zbekiston modasining yuksalishi.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-walking"></i></div><h3>Dubai Fashion Week</h3><p>Yaqin Sharq modasining durdonasi.</p></div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 6: DO‘KON ===== -->
+        <div id="page6" class="page">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-shopping-bag"></i> Do‘kon</span>
+                <h1>Eksklyuziv <span class="highlight">to‘plamlar</span></h1>
+                <p>Eng sara va eng zamonaviy kiyimlar va aksessuarlar.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card"><div class="icon"><i class="fas fa-tshirt"></i></div><h3>Ko‘ylaklar</h3><p>Kundalik va kechki liboslar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-suitcase"></i></div><h3>Kostyumlar</h3><p>Klassik va zamonaviy kostyumlar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-shoe-prints"></i></div><h3>Poyabzallar</h3><p>Tufli, botinka, krossovkalar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-gem"></i></div><h3>Zargarlik</h3><p>Bilaguzuk, marjon, uzuklar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-bag-shopping"></i></div><h3>Sumkalar</h3><p>Qo‘l sumkalari va ryukzaklar.</p></div>
+                <div class="card"><div class="icon"><i class="fas fa-hat-wizard"></i></div><h3>Aksessuarlar</h3><p>Shlyapalar, kamarlar, sharflar.</p></div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 7: ALOQA ===== -->
+        <div id="page7" class="page">
+            <div class="page-header">
+                <span class="tag"><i class="fas fa-envelope"></i> Bog‘lanish</span>
+                <h1>Biz bilan <span class="highlight">aloqa</span></h1>
+                <p>Moda haqida savollar, takliflar yoki hamkorlik uchun yozing.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:36px; margin-top:10px;">
+                <div style="flex:1; min-width:260px;">
+                    <div class="card" style="padding:28px;">
+                        <h3><i class="fas fa-map-pin" style="color:#c9a84c;"></i> Manzil</h3>
+                        <p>Toshkent</p>
+                        <hr style="border-color:rgba(255,255,255,0.02); margin:16px 0;">
+                        <h3><i class="fas fa-phone-alt" style="color:#c9a84c;"></i> Telefon</h3>
+                        <p>+998 90 987 65 43</p>
+                        <hr style="border-color:rgba(255,255,255,0.02); margin:16px 0;">
+                        <h3><i class="fas fa-globe" style="color:#c9a84c;"></i> Veb-sayt</h3>
+                        <p>vogue.uz</p>
+                    </div>
+                </div>
+                <div style="flex:1.5; min-width:260px;">
+                    <div class="card" style="padding:28px;">
+                        <h3 style="margin-bottom:14px;">Xabar qoldiring</h3>
+                        <form class="contact-form" onsubmit="event.preventDefault(); alert('👗 Xabaringiz qabul qilindi! Moda xizmati tez orada javob beradi.');">
+                            <input type="text" placeholder="Ismingiz" required />
+                            <input type="email" placeholder="Email manzil" required />
+                            <textarea placeholder="Xabar matni..." required></textarea>
+                            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Yuborish</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <i class="fas fa-heart" style="color:#c9a84c;"></i> Uslub — bu o‘zingizni sevishning eng chiroyli shakli.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        (function() {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const pages = {
+                page1: document.getElementById('page1'),
+                page2: document.getElementById('page2'),
+                page3: document.getElementById('page3'),
+                page4: document.getElementById('page4'),
+                page5: document.getElementById('page5'),
+                page6: document.getElementById('page6'),
+                page7: document.getElementById('page7')
+            };
+            const pageKeys = ['page1', 'page2', 'page3', 'page4', 'page5', 'page6', 'page7'];
+
+            function showPage(pageId) {
+                pageKeys.forEach(key => {
+                    pages[key].classList.remove('active');
+                });
+                if (pages[pageId]) {
+                    pages[pageId].classList.add('active');
+                }
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                        history.pushState(null, '', '#' + pageId);
+                    }
+                });
+            });
+
+            window.addEventListener('hashchange', function() {
+                const hash = window.location.hash.replace('#', '');
+                if (hash && pages[hash]) {
+                    showPage(hash);
+                } else {
+                    showPage('page1');
+                }
+            });
+
+            window.addEventListener('load', function() {
+                const hash = window.location.hash.replace('#', '');
+                if (hash && pages[hash]) {
+                    showPage(hash);
+                } else {
+                    showPage('page1');
+                    history.replaceState(null, '', '#page1');
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
